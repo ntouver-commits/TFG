@@ -90,7 +90,7 @@ res_ks <- bind_rows(lapply(vars, ks_D, datos = data_min_trackScore))
 res_ks
 
 
-largo <- data_min_trackScore %>%
+elargo <- data_min_trackScore %>%
   select(all_of(vars), nPi0) %>%
   mutate(clase = ifelse(nPi0 == 1, "Señal", "Background")) %>%
   pivot_longer(all_of(vars), names_to = "variable", values_to = "valor") %>%

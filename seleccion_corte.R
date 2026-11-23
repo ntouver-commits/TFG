@@ -76,3 +76,21 @@ res_cortes2 %>%
   labs(x = "Corte en phoScore", y = NULL, colour = NULL,
        title = paste0("Corte óptimo = ", round(mejor2$corte, 3))) +
   theme_bw()
+
+#pScore
+
+pScore_senal <- data_min_trackScore$pScore[data_min_trackScore$nPi0 == 1 & data_min_trackScore$trackScore < 0.44]
+pScore_bckg <- data_min_trackScore$pScore[data_min_trackScore$nPi0 != 1 & data_min_trackScore$trackScore < 0.44]
+
+cortes <- seq(min(data_min_trackScore$pScore), max(data_min_trackScore$pScore), length.out = 200)
+
+funcion_cortes <- function(corte) {
+  S_sel <- sum(pScore_senal < corte)
+  B_sel <- sum(pScore_bckg  < corte)
+  eff <- S_sel / length(trackScore_senal)
+  pur <- if (S_sel + B_sel > 0) S_sel / (S_sel + B_sel) else NA
+  data.frame(corte = corte, eff = eff, pur = pur, prod = eff * pur)
+}
+
+res_cortes <- bind_rows(lapply(cortes, funcion_cortes))
+res_cortes[which.max(res_cortes$prod), ]   # corte óptimo
